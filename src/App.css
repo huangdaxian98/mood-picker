@@ -1,0 +1,307 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== App Layout ===== */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0f0f13;
+  color: #f0f0f0;
+  font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ===== Header ===== */
+.app-header {
+  text-align: center;
+  padding: 48px 20px 32px;
+  background: linear-gradient(180deg, #1a1a2e 0%, #0f0f13 100%);
+  border-bottom: 1px solid #2a2a3e;
+}
+
+.app-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.title-icon {
+  font-size: 1.1em;
+}
+
+.app-subtitle {
+  margin-top: 10px;
+  color: #888;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Main ===== */
+.app-main {
+  flex: 1;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+/* ===== Mood Section ===== */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* ===== Mood Card ===== */
+.mood-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 12px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  background: #1e1e2e;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  font-size: 1rem;
+  color: #f0f0f0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mood-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--mood-color);
+  box-shadow: 0 8px 30px color-mix(in srgb, var(--mood-color) 30%, transparent);
+}
+
+.mood-card--selected {
+  background: var(--mood-gradient);
+  border-color: var(--mood-color);
+  color: #fff;
+  box-shadow: 0 8px 30px color-mix(in srgb, var(--mood-color) 40%, transparent);
+  transform: translateY(-4px) scale(1.04);
+}
+
+.mood-emoji {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.mood-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.mood-check {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 0.8rem;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Result Panel ===== */
+.result-panel {
+  position: relative;
+  margin-top: 40px;
+  border-radius: 24px;
+  padding: 36px;
+  background: #1a1a2e;
+  border: 1px solid #2a2a3e;
+  overflow: hidden;
+  animation: slideUp 0.35s ease;
+}
+
+.result-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mood-gradient);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.result-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #aaa;
+  font-size: 1.4rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+  line-height: 1;
+}
+
+.result-close:hover {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.result-mood-emoji {
+  font-size: 3rem;
+}
+
+.result-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.result-sub {
+  color: #888;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ===== Food List ===== */
+.food-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.food-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 14px;
+  padding: 16px 20px;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.2s;
+}
+
+.food-item:hover {
+  background: rgba(255,255,255,0.09);
+}
+
+.food-emoji {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.food-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.food-name {
+  font-size: 1.05rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.food-desc {
+  font-size: 0.88rem;
+  color: #999;
+}
+
+/* ===== Quote ===== */
+.quote-block {
+  background: rgba(255,255,255,0.04);
+  border-left: 4px solid var(--mood-color, #888);
+  border-radius: 0 12px 12px 0;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quote-icon {
+  font-size: 1.2rem;
+}
+
+.quote-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #ddd;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.quote-author {
+  font-size: 0.82rem;
+  color: #666;
+  font-style: normal;
+}
+
+/* ===== Footer ===== */
+.app-footer {
+  text-align: center;
+  padding: 24px;
+  color: #444;
+  font-size: 0.85rem;
+  border-top: 1px solid #1e1e2e;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .result-panel {
+    padding: 24px 18px;
+  }
+
+  .result-title {
+    font-size: 1.2rem;
+  }
+
+  .food-item {
+    padding: 12px 14px;
+  }
+}
